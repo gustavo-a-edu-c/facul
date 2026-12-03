@@ -102,3 +102,82 @@ class BinaryTree:
         while currentNode.left is not None:
             currentNode = currentNode.left
         return currentNode
+
+def main():
+    arvore_tarefas = BinaryTree()
+
+    print("=" * 48)
+    print(" 🌳 GERENCIADOR DE TAREFAS (ÁRVORE BINÁRIA) ")
+    print("=" * 48)
+
+    while True:
+        print("\n--- MENU ---")
+        print("1. Adicionar Tarefa (com Prioridade)")
+        print("2. Listar Tarefas (Ordenadas por Prioridade)")
+        print("3. Buscar Tarefa por Prioridade")
+        print("4. Concluir/Remover Tarefa por Prioridade")
+        print("5. Sair")
+
+        comando = input("Escolha uma opção (1-5): ").strip()
+
+        if comando == "1":
+            descricao = input("Digite a descrição da tarefa: ").strip()
+            if not descricao:
+                print("⚠️ A descrição não pode ser vazia.")
+                continue
+
+            try:
+                prioridade = int(input("Digite a prioridade (ex: 1 = Urgente, 5 = Normal, 10 = Baixa): "))
+                nova_tarefa = Task(prioridade, descricao)
+                arvore_tarefas.insert(nova_tarefa)
+                print(f"✅ Tarefa '{descricao}' (Prioridade {prioridade}) inserida na árvore!")
+            except ValueError:
+                print("⚠️ Prioridade inválida. Digite um número inteiro.")
+
+        elif comando == "2":
+            print("\n--- TAREFAS ORDENADAS (EM-ORDEM) ---")
+            arvore_tarefas.displayInOrder()
+            print("------------------------------------")
+
+        elif comando == "3":
+            if arvore_tarefas.isEmpty():
+                print("⚠️ A árvore está vazia.")
+                continue
+
+            try:
+                prioridade = int(input("Digite a prioridade da tarefa que deseja buscar: "))
+                encontrada = arvore_tarefas.search(prioridade)
+                if encontrada:
+                    print(f"🔍 Tarefa encontrada: {encontrada}")
+                else:
+                    print(f"❌ Nenhuma tarefa encontrada com prioridade {prioridade}.")
+            except ValueError:
+                print("⚠️ Entrada inválida. Digite um número inteiro.")
+
+        elif comando == "4":
+            if arvore_tarefas.isEmpty():
+                print("⚠️ Não há tarefas para concluir.")
+                continue
+
+            print("\n--- TAREFAS ATUAIS ---")
+            arvore_tarefas.displayInOrder()
+            try:
+                prioridade = int(input("Digite a prioridade da tarefa para concluir: "))
+                removida = arvore_tarefas.remove(prioridade)
+                if removida:
+                    print(f"🗑️ Concluída e removida: {removida}")
+                else:
+                    print(f"❌ Nenhuma tarefa encontrada com prioridade {prioridade}.")
+            except ValueError:
+                print("⚠️ Entrada inválida. Digite um número inteiro.")
+
+        elif comando == "5":
+            print("🚀 Encerrando o programa. Até logo!")
+            break
+
+        else:
+            print("⚠️ Comando não reconhecido. Tente novamente.")
+
+
+if __name__ == "__main__":
+    main()
